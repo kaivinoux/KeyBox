@@ -1,0 +1,46 @@
+appId: com.iaforeveryone.keybox
+productName: IA For EveryOne — KeyBox
+directories:
+  output: release/v0.1.0
+  buildResources: build
+files:
+  - dist/**
+  - dist-electron/**
+  - build/icon.png
+  - build/icon.ico
+  - build/tray-icon.ico
+  - build/tray-icon.png
+  - package.json
+asar: true
+asarUnpack:
+  - build/icon.ico
+  - build/tray-icon.ico
+win:
+  icon: build/icon.ico
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: zip
+      arch:
+        - x64
+  artifactName: IA-For-EveryOne-KeyBox-${version}-win.${ext}
+appx:
+  identityName: KvinG.IAForEveryOneKeyBox
+  publisher: CN=553B6834-CD38-44B8-BC8C-2FA41E15BBED
+  publisherDisplayName: Kévin G.
+  applicationId: IAForEveryOneKeyBox
+  displayName: IA For EveryOne — KeyBox
+  backgroundColor: "#020617"
+  languages:
+    - en-US
+    - fr-FR
+    - es-ES
+    - pt-PT
+    - it-IT
+    - de-DE
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
