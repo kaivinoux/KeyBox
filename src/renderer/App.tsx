@@ -89,6 +89,7 @@ export default function App() {
                 autoTypeShortcut: prefs.autoTypeShortcut,
                 autoTypeDirectSingleMatch: prefs.autoTypeDirectSingleMatch,
                 minimizeToTrayOnClose: prefs.minimizeToTrayOnClose,
+                launchAtStartup: prefs.launchAtStartup,
               },
             }
           : null,
@@ -519,6 +520,7 @@ export default function App() {
                         autoTypeDirectSingleMatch:
                           prefs.autoTypeDirectSingleMatch,
                         minimizeToTrayOnClose: prefs.minimizeToTrayOnClose,
+                        launchAtStartup: prefs.launchAtStartup,
                       },
                     }
                   : null,

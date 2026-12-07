@@ -246,6 +246,8 @@ export interface TranslationBundle {
     clipboardSeconds: string;
     savePrefsButton: string;
     prefsSavedOk: string;
+    launchAtStartupLabel: string;
+    launchAtStartupBlockedHint: string;
     infoSectionTitle: string;
   };
   privacy: {
@@ -286,6 +288,7 @@ export interface TranslationBundle {
     trayOpen: string;
     trayLock: string;
     trayMinimizeOnClose: string;
+    trayLaunchAtStartup: string;
     trayQuit: string;
     uipiBlocked: string;
     windowLost: string;
@@ -537,6 +540,9 @@ const FR: TranslationBundle = {
     clipboardSeconds: "Effacement du presse-papier après copie (secondes)",
     savePrefsButton: "Appliquer",
     prefsSavedOk: "Préférences enregistrées.",
+    launchAtStartupLabel: "Ouvrir KeyBox automatiquement au démarrage de Windows",
+    launchAtStartupBlockedHint:
+      "Le démarrage automatique est bloqué dans les paramètres Windows : réactive KeyBox dans Paramètres → Applications → Démarrage.",
     infoSectionTitle: "Infos dans les paramètres — Synchronisation Drive & limites Android",
   },
   privacy: {
@@ -604,6 +610,7 @@ const FR: TranslationBundle = {
     trayOpen: "Ouvrir KeyBox",
     trayLock: "Verrouiller le coffre",
     trayMinimizeOnClose: "Réduire dans le Tray à la fermeture",
+    trayLaunchAtStartup: "Ouvrir au démarrage de Windows",
     trayQuit: "Quitter KeyBox",
     uipiBlocked:
       "Windows a bloqué la frappe car ce logiciel tourne en Administrateur (UIPI). Le secret a été copié temporairement dans le presse-papier.",
@@ -858,6 +865,9 @@ const EN: TranslationBundle = {
     clipboardSeconds: "Clear clipboard after copying secret (seconds)",
     savePrefsButton: "Apply",
     prefsSavedOk: "Preferences saved.",
+    launchAtStartupLabel: "Open KeyBox automatically when Windows starts",
+    launchAtStartupBlockedHint:
+      "Startup is disabled in Windows Settings: re-enable KeyBox under Settings → Apps → Startup.",
     infoSectionTitle: "Settings info — Drive sync & Android notes",
   },
   privacy: {
@@ -925,6 +935,7 @@ const EN: TranslationBundle = {
     trayOpen: "Open KeyBox",
     trayLock: "Lock vault",
     trayMinimizeOnClose: "Minimize to tray on close",
+    trayLaunchAtStartup: "Launch on Windows startup",
     trayQuit: "Quit KeyBox",
     uipiBlocked:
       "Windows blocked keystrokes because the target app runs as Administrator (UIPI). Secret copied to timed clipboard instead.",
@@ -1173,6 +1184,9 @@ const ES: TranslationBundle = {
     clipboardSeconds: "Limpiar portapapeles tras copiar (segundos)",
     savePrefsButton: "Aplicar",
     prefsSavedOk: "Ajustes guardados.",
+    launchAtStartupLabel: "Abrir KeyBox automáticamente al iniciar Windows",
+    launchAtStartupBlockedHint:
+      "El inicio automático está desactivado en Windows: vuelve a activar KeyBox en Configuración → Aplicaciones → Inicio.",
     infoSectionTitle: "Info de ajustes — Sincro Drive y notas Android",
   },
   privacy: {
@@ -1437,6 +1451,9 @@ const PT: TranslationBundle = {
     clipboardSeconds: "Limpar área de transferência após copiar (segundos)",
     savePrefsButton: "Aplicar",
     prefsSavedOk: "Definições guardadas.",
+    launchAtStartupLabel: "Abrir o KeyBox automaticamente ao iniciar o Windows",
+    launchAtStartupBlockedHint:
+      "O arranque automático está bloqueado no Windows: reative o KeyBox em Definições → Aplicações → Arranque.",
     infoSectionTitle: "Info nas definições — Sincro Drive e notas Android",
   },
   privacy: {
@@ -1701,6 +1718,9 @@ const IT: TranslationBundle = {
     clipboardSeconds: "Pulisci appunti dopo la copia (secondi)",
     savePrefsButton: "Applica",
     prefsSavedOk: "Impostazioni salvate.",
+    launchAtStartupLabel: "Apri KeyBox automaticamente all’avvio di Windows",
+    launchAtStartupBlockedHint:
+      "L’avvio automatico è disattivato in Windows: riattiva KeyBox in Impostazioni → App → Avvio.",
     infoSectionTitle: "Info nelle impostazioni — Sincro Drive e note Android",
   },
   privacy: {
@@ -1965,6 +1985,9 @@ const DE: TranslationBundle = {
     clipboardSeconds: "Zwischenablage nach Kopieren löschen (Sekunden)",
     savePrefsButton: "Übernehmen",
     prefsSavedOk: "Einstellungen gespeichert.",
+    launchAtStartupLabel: "KeyBox automatisch beim Windows-Start öffnen",
+    launchAtStartupBlockedHint:
+      "Der Autostart wurde in Windows deaktiviert: Aktiviere KeyBox unter Einstellungen → Apps → Autostart.",
     infoSectionTitle: "Einstellungs-Info — Drive-Sync & Android-Hinweise",
   },
   privacy: {

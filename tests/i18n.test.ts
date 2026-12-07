@@ -24,6 +24,9 @@ describe("i18n", () => {
       expect(bundle.syncInfo.pointNoPushBody).toBeTruthy();
       expect(bundle.syncInfo.pointProvidersBody).toBeTruthy();
       expect(bundle.transfer.infoSectionTitle).toBeTruthy();
+      expect(bundle.transfer.launchAtStartupLabel).toBeTruthy();
+      expect(bundle.transfer.launchAtStartupBlockedHint).toBeTruthy();
+      expect(bundle.autoType.trayLaunchAtStartup).toBeTruthy();
       expect(bundle.privacy.points.length).toBe(4);
     }
   });

@@ -7,6 +7,7 @@ import {
   FolderOpen,
   Info,
   KeyRound,
+  Power,
   Settings,
   Trash2,
   Upload,
@@ -67,9 +68,16 @@ export function TransferView({
   const [minimizeToTray, setMinimizeToTray] = useState(
     session.minimizeToTrayOnClose,
   );
+  const [launchAtStartup, setLaunchAtStartup] = useState(
+    session.launchAtStartup,
+  );
+  const [startupBusy, setStartupBusy] = useState(false);
   useEffect(() => {
     setMinimizeToTray(session.minimizeToTrayOnClose);
   }, [session.minimizeToTrayOnClose]);
+  useEffect(() => {
+    setLaunchAtStartup(session.launchAtStartup);
+  }, [session.launchAtStartup]);
   const [prefsNotice, setPrefsNotice] = useState<{
     ok: boolean;
     text: string;
@@ -164,6 +172,30 @@ export function TransferView({
     }
   };
 
+  const handleToggleStartup = async () => {
+    if (startupBusy || onAndroid) return;
+    const next = !launchAtStartup;
+    setStartupBusy(true);
+    try {
+      const res = await window.keybox.app.updatePreferences({
+        launchAtStartup: next,
+      });
+      setLaunchAtStartup(res.launchAtStartup);
+      onPreferencesUpdated?.(res);
+      if (res.startupBlockedByUser) {
+        setPrefsNotice({
+          ok: false,
+          text: t.transfer.launchAtStartupBlockedHint,
+        });
+      } else {
+        setPrefsNotice({ ok: true, text: t.transfer.prefsSavedOk });
+      }
+      setTimeout(() => setPrefsNotice(null), 4500);
+    } finally {
+      setStartupBusy(false);
+    }
+  };
+
   const handleSavePrefs = async (e: React.FormEvent) => {
     e.preventDefault();
     const res = await window.keybox.app.updatePreferences({
@@ -172,15 +204,22 @@ export function TransferView({
       autoTypeShortcut: shortcut,
       autoTypeDirectSingleMatch: directSingleMatch,
       minimizeToTrayOnClose: minimizeToTray,
+      launchAtStartup,
     });
     setShortcut(res.autoTypeShortcut);
+    setLaunchAtStartup(res.launchAtStartup);
     onPreferencesUpdated?.(res);
     if (!res.shortcutOk) {
       setPrefsNotice({ ok: false, text: t.autoType.shortcutConflict });
+    } else if (res.startupBlockedByUser) {
+      setPrefsNotice({
+        ok: false,
+        text: t.transfer.launchAtStartupBlockedHint,
+      });
     } else {
       setPrefsNotice({ ok: true, text: t.transfer.prefsSavedOk });
     }
-    setTimeout(() => setPrefsNotice(null), 3500);
+    setTimeout(() => setPrefsNotice(null), 4000);
   };
 
   const importCount = preview
@@ -572,6 +611,39 @@ export function TransferView({
                   />
                   <span>{t.autoType.minimizeToTrayLabel}</span>
                 </label>
+
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={launchAtStartup}
+                  disabled={startupBusy}
+                  onClick={handleToggleStartup}
+                  className={`w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl border text-left transition cursor-pointer ${
+                    launchAtStartup
+                      ? "bg-emerald-950/50 border-emerald-700/70 text-emerald-100"
+                      : "bg-slate-950 border-slate-800 hover:border-slate-700 text-slate-300"
+                  }`}
+                >
+                  <span className="flex items-center gap-2 text-[11px] leading-snug">
+                    <Power
+                      className={`w-3.5 h-3.5 shrink-0 ${
+                        launchAtStartup ? "text-emerald-400" : "text-slate-400"
+                      }`}
+                    />
+                    <span>{t.transfer.launchAtStartupLabel}</span>
+                  </span>
+                  <span
+                    className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors ${
+                      launchAtStartup ? "bg-emerald-500" : "bg-slate-700"
+                    }`}
+                  >
+                    <span
+                      className={`inline-block h-3.5 w-3.5 transform rounded-full bg-white transition-transform ${
+                        launchAtStartup ? "translate-x-4" : "translate-x-1"
+                      }`}
+                    />
+                  </span>
+                </button>
               </>
             )}
 

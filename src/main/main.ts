@@ -30,6 +30,11 @@ import type {
   VaultEntryDraft,
 } from "../shared/types.js";
 import { AutoTypeService } from "./autotype/autoTypeService.js";
+import {
+  getWindowsStartupState,
+  setWindowsStartupEnabled,
+  type ElectronStartupAdapter,
+} from "./system/windowsStartup.js";
 import { detectDriveFolders } from "./vault/driveDetector.js";
 import { VaultCryptoError } from "./vault/vaultCrypto.js";
 import { VaultStore } from "./vault/vaultStore.js";
@@ -496,6 +501,7 @@ function refreshTrayMenu(): void {
   const msg = getMessages(normalizeLanguage(app.getLocale()));
   const unlocked = Boolean(store?.isUnlocked());
   const minimizeOnClose = Boolean(store?.getSettings().minimizeToTrayOnClose);
+  const launchAtStartup = Boolean(store?.getSettings().launchAtStartup);
 
   const contextMenu = Menu.buildFromTemplate([
     {
@@ -519,6 +525,24 @@ function refreshTrayMenu(): void {
         });
         sendToUi("app:preferencesUpdated", updated);
         refreshTrayMenu();
+      },
+    },
+    {
+      label: msg.autoType.trayLaunchAtStartup,
+      type: "checkbox",
+      checked: launchAtStartup,
+      click: (item) => {
+        void setWindowsStartupEnabled(getStartupAdapter(), item.checked).then(
+          (st) => {
+            if (!store) return;
+            const nextVal = st.supported ? st.enabled : item.checked;
+            const updated = store.updatePreferences({
+              launchAtStartup: nextVal,
+            });
+            sendToUi("app:preferencesUpdated", updated);
+            refreshTrayMenu();
+          },
+        );
       },
     },
     { type: "separator" },
@@ -549,6 +573,18 @@ function setupTray(): void {
   tray.on("double-click", () => showMainWindow());
 }
 
+function getStartupAdapter(): ElectronStartupAdapter {
+  return {
+    platform: process.platform,
+    isPackaged: app.isPackaged,
+    isWindowsStore: Boolean(process.windowsStore),
+    appPath: app.getAppPath(),
+    execPath: process.execPath,
+    getLoginItemSettings: (opts) => app.getLoginItemSettings(opts),
+    setLoginItemSettings: (opts) => app.setLoginItemSettings(opts),
+  };
+}
+
 async function boot(): Promise<void> {
   const gotLock = app.requestSingleInstanceLock();
   if (!gotLock) {
@@ -564,6 +600,16 @@ async function boot(): Promise<void> {
   app.setAppUserModelId("com.iaforeveryone.keybox");
   const userDataDir = app.getPath("userData");
   store = new VaultStore(userDataDir);
+
+  if (app.isPackaged) {
+    const startupState = await getWindowsStartupState(getStartupAdapter());
+    if (
+      startupState.supported &&
+      startupState.enabled !== store.getSettings().launchAtStartup
+    ) {
+      store.updatePreferences({ launchAtStartup: startupState.enabled });
+    }
+  }
 
   powerMonitor.on("lock-screen", () => lockVaultSession());
   powerMonitor.on("suspend", () => lockVaultSession());
@@ -605,7 +651,7 @@ async function boot(): Promise<void> {
 
   ipcMain.handle(
     "app:updatePreferences",
-    (
+    async (
       _,
       prefs: {
         autoLockMinutes?: number;
@@ -613,6 +659,7 @@ async function boot(): Promise<void> {
         autoTypeShortcut?: string;
         autoTypeDirectSingleMatch?: boolean;
         minimizeToTrayOnClose?: boolean;
+        launchAtStartup?: boolean;
       },
     ) => {
       touchActivity();
@@ -625,11 +672,36 @@ async function boot(): Promise<void> {
           store!.updatePreferences({ autoTypeShortcut: prevShortcut });
           registerAutoTypeShortcut(prevShortcut);
           refreshTrayMenu();
-          return { ...store!.getSettings(), shortcutOk: false };
+          return {
+            ...store!.getSettings(),
+            shortcutOk: false,
+            startupOk: true,
+            startupBlockedByUser: false,
+          };
         }
       }
+      let startupOk = true;
+      let startupBlockedByUser = false;
+      if (typeof prefs.launchAtStartup === "boolean") {
+        const st = await setWindowsStartupEnabled(
+          getStartupAdapter(),
+          prefs.launchAtStartup,
+        );
+        if (st.supported) {
+          store!.updatePreferences({ launchAtStartup: st.enabled });
+        }
+        startupBlockedByUser = st.blockedByUser || st.blockedByPolicy;
+        startupOk = !startupBlockedByUser;
+      }
+      const finalSettings = store!.getSettings();
+      sendToUi("app:preferencesUpdated", finalSettings);
       refreshTrayMenu();
-      return { ...updated, shortcutOk };
+      return {
+        ...finalSettings,
+        shortcutOk,
+        startupOk,
+        startupBlockedByUser,
+      };
     },
   );
 

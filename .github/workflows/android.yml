@@ -89,6 +89,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           name: "KeyBox Android (${{ github.ref_name }})"
+          make_latest: false
           body: |
             Version Android locale (`100 %` hors ligne, coffre `.keybox` compatible Windows, accès Drive via Android SAF).
 

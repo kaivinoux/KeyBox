@@ -94,6 +94,7 @@ export interface VaultSessionInfo {
   autoTypeShortcut: string;
   autoTypeDirectSingleMatch: boolean;
   minimizeToTrayOnClose: boolean;
+  launchAtStartup: boolean;
 }
 
 export interface VaultStatePayload {
@@ -243,6 +244,7 @@ export interface AppSettings {
   autoTypeDirectSingleMatch: boolean;
   autoTypeDirectSingleMatchMigrated?: boolean;
   minimizeToTrayOnClose: boolean;
+  launchAtStartup: boolean;
 }
 
 export interface DetectedDriveFolder {

@@ -1,7 +1,7 @@
 appId: com.iaforeveryone.keybox
 productName: IA For EveryOne — KeyBox
 directories:
-  output: release/v0.1.0
+  output: release/v0.1.1
   buildResources: build
 files:
   - dist/**
@@ -32,6 +32,7 @@ appx:
   applicationId: IAForEveryOneKeyBox
   displayName: IA For EveryOne — KeyBox
   backgroundColor: "#020617"
+  customExtensionsPath: build/appx/extensions.xml
   languages:
     - en-US
     - fr-FR

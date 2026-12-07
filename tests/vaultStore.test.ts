@@ -102,8 +102,12 @@ describe("VaultStore Drive sync & backup lifecycle", () => {
     expect(migratedStore.getSettings().minimizeToTrayOnClose).toBe(true);
 
     // Explicit opt-out after migration must persist across restarts
-    migratedStore.updatePreferences({ minimizeToTrayOnClose: false });
+    migratedStore.updatePreferences({
+      minimizeToTrayOnClose: false,
+      launchAtStartup: true,
+    });
     const reloadedStore = new VaultStore(legacyDir, { kdfMemory: 2048, kdfPasses: 1 });
     expect(reloadedStore.getSettings().minimizeToTrayOnClose).toBe(false);
+    expect(reloadedStore.getSettings().launchAtStartup).toBe(true);
   });
 });

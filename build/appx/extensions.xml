@@ -1,0 +1,3 @@
+<desktop:Extension Category="windows.startupTask" Executable="app\IA For EveryOne — KeyBox.exe" EntryPoint="Windows.FullTrustApplication">
+  <desktop:StartupTask TaskId="KeyBoxStartupTask" Enabled="false" DisplayName="IA For EveryOne — KeyBox" />
+</desktop:Extension>

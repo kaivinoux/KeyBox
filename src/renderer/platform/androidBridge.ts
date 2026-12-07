@@ -99,6 +99,7 @@ const DEFAULT_SETTINGS: AppSettings = {
   autoTypeDirectSingleMatch: true,
   autoTypeDirectSingleMatchMigrated: true,
   minimizeToTrayOnClose: false,
+  launchAtStartup: false,
 };
 
 export function installPlatformBridge(): void {
@@ -222,6 +223,7 @@ export function installPlatformBridge(): void {
       autoTypeShortcut: settingsCache.autoTypeShortcut,
       autoTypeDirectSingleMatch: settingsCache.autoTypeDirectSingleMatch,
       minimizeToTrayOnClose: settingsCache.minimizeToTrayOnClose,
+      launchAtStartup: false,
     };
   }
 
@@ -412,7 +414,12 @@ export function installPlatformBridge(): void {
         }
         await saveSettingsToNative();
         emitPrefsUpdated({ ...settingsCache });
-        return { ...settingsCache, shortcutOk: true };
+        return {
+          ...settingsCache,
+          shortcutOk: true,
+          startupOk: true,
+          startupBlockedByUser: false,
+        };
       },
       detectDrives: async () => [],
       removeRecentVault: async (filePath) => {

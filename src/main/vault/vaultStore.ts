@@ -35,6 +35,7 @@ const DEFAULT_SETTINGS: AppSettings = {
   autoTypeDirectSingleMatch: true,
   autoTypeDirectSingleMatchMigrated: true,
   minimizeToTrayOnClose: true,
+  launchAtStartup: false,
 };
 
 function cloneDocument(doc: VaultDocument): VaultDocument {
@@ -165,6 +166,10 @@ export class VaultStore {
           : typeof raw.minimizeToTrayOnClose === "boolean"
             ? raw.minimizeToTrayOnClose
             : DEFAULT_SETTINGS.minimizeToTrayOnClose,
+        launchAtStartup:
+          typeof raw.launchAtStartup === "boolean"
+            ? raw.launchAtStartup
+            : DEFAULT_SETTINGS.launchAtStartup,
       };
       if (isLegacyDefaults || raw.autoTypeDirectSingleMatchMigrated !== true) {
         try {
@@ -242,6 +247,7 @@ export class VaultStore {
     autoTypeShortcut?: string;
     autoTypeDirectSingleMatch?: boolean;
     minimizeToTrayOnClose?: boolean;
+    launchAtStartup?: boolean;
   }): AppSettings {
     if (
       typeof prefs.autoLockMinutes === "number" &&
@@ -270,6 +276,9 @@ export class VaultStore {
     }
     if (typeof prefs.minimizeToTrayOnClose === "boolean") {
       this.settings.minimizeToTrayOnClose = prefs.minimizeToTrayOnClose;
+    }
+    if (typeof prefs.launchAtStartup === "boolean") {
+      this.settings.launchAtStartup = prefs.launchAtStartup;
     }
     this.persistSettings();
     return this.getSettings();
@@ -397,6 +406,7 @@ export class VaultStore {
       autoTypeShortcut: this.settings.autoTypeShortcut,
       autoTypeDirectSingleMatch: this.settings.autoTypeDirectSingleMatch,
       minimizeToTrayOnClose: this.settings.minimizeToTrayOnClose,
+      launchAtStartup: this.settings.launchAtStartup,
     };
   }
 

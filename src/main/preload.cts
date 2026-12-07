@@ -23,8 +23,14 @@ const api = {
       autoTypeShortcut?: string;
       autoTypeDirectSingleMatch?: boolean;
       minimizeToTrayOnClose?: boolean;
-    }): Promise<AppSettings & { shortcutOk: boolean }> =>
-      ipcRenderer.invoke("app:updatePreferences", prefs),
+      launchAtStartup?: boolean;
+    }): Promise<
+      AppSettings & {
+        shortcutOk: boolean;
+        startupOk?: boolean;
+        startupBlockedByUser?: boolean;
+      }
+    > => ipcRenderer.invoke("app:updatePreferences", prefs),
     detectDrives: (): Promise<DetectedDriveFolder[]> =>
       ipcRenderer.invoke("app:detectDrives"),
     removeRecentVault: (filePath: string): Promise<RecentVaultInfo[]> =>
