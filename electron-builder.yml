@@ -26,11 +26,11 @@ win:
         - x64
   artifactName: IA-For-EveryOne-KeyBox-${version}-win.${ext}
 appx:
-  identityName: KvinG.IAForEveryOneKeyBox
+  identityName: KvinG.AIForEveryOneKeyBox
   publisher: CN=553B6834-CD38-44B8-BC8C-2FA41E15BBED
   publisherDisplayName: Kévin G.
-  applicationId: IAForEveryOneKeyBox
-  displayName: IA For EveryOne — KeyBox
+  applicationId: AIForEveryOneKeyBox
+  displayName: AI For EveryOne — KeyBox
   backgroundColor: "#020617"
   customExtensionsPath: build/appx/extensions.xml
   languages:
